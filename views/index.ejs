@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmelChan AnimeList</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #121212; color: #e0e0e0; margin: 0; padding: 20px; }
+        h1 { color: #ff4081; text-align: center; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; padding: 20px; }
+        .card { background-color: #1e1e1e; border-radius: 8px; overflow: hidden; transition: transform 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.3); }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 280px; object-fit: cover; }
+        .card-content { padding: 15px; }
+        .title { font-size: 1.1em; font-weight: bold; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .episode { color: #03dac6; font-size: 0.9em; }
+        .footer { text-align: center; margin-top: 30px; color: #757575; }
+    </style>
+</head>
+<body>
+    <h1>AmelChan's AnimePahe Feed</h1>
+    <div class="grid">
+        <% animeList.forEach(anime => { %>
+            <div class="card">
+                <img src="<%= anime.image %>" alt="<%= anime.title %>">
+                <div class="card-content">
+                    <div class="title" title="<%= anime.title %>"><%= anime.title %></div>
+                    <div class="episode">Episode <%= anime.episodeNumber %></div>
+                </div>
+            </div>
+        <% }); %>
+    </div>
+    <div class="footer">
+        Powered by @consumet/extensions | v1.5.0
+    </div>
+</body>
+</html>
